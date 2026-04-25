@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nạp KC X2</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #ffffff url('https://www.transparenttextures.com/patterns/cubes.png');
+    color: #111;
+    text-align: center;
+}
+
+.container {
+    margin-top: 40px;
+}
+
+.banner {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+.card {
+    background: #f5f5f5;
+    padding: 20px;
+    border-radius: 15px;
+    display: inline-block;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+button {
+    padding: 18px 40px;
+    font-size: 20px;
+    background: #000;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #333;
+}
+
+select, input {
+    padding: 12px;
+    margin: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    width: 80%;
+}
+
+#qrBox {
+    display: none;
+    margin-top: 20px;
+}
+
+.loading {
+    margin-top: 10px;
+    color: #666;
+}
+
+.history {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.fakeUsers {
+    margin-top: 10px;
+    color: #333;
+    font-size: 14px;
+}
+
+.icon {
+    width: 40px;
+    vertical-align: middle;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Banner -->
+    <img class="banner" src="https://i.imgur.com/8Km9tLL.png">
+
+    <div class="card">
+        <h1>
+            <img class="icon" src="https://cdn-icons-png.flaticon.com/512/833/833472.png">
+            Nạp KC X2
+        </h1>
+
+        <h3>Nạp KC Free Fire</h3>
+
+        <div class="fakeUsers" id="fakeUsers">🔥 12 người vừa nạp thành công</div>
+
+        <input id="gameId" type="text" placeholder="Nhập ID game"><br>
+
+        <select id="kcAmount">
+            <option value="566" data-price="50000">566 KC - 50.000đ</option>
+            <option value="1132" data-price="100000">1132 KC - 100.000đ 🔥 HOT</option>
+            <option value="2830" data-price="200000">2830 KC - 200.000đ</option>
+            <option value="5660" data-price="500000">5660 KC - 500.000đ</option>
+        </select><br>
+
+        <button onclick="napKC()">Thanh Toán</button>
+
+        <p id="status"></p>
+
+        <div id="qrBox">
+            <h3>Quét QR để thanh toán</h3>
+            <img id="qrImg" style="width:220px; border-radius:10px;">
+            <p id="info"></p>
+            <p class="loading" id="loading"></p>
+        </div>
+
+        <div class="history">
+            <h4>Lịch sử giao dịch</h4>
+            <ul id="list"></ul>
+        </div>
+    </div>
+</div>
+
+<script>
+function napKC() {
+    let id = document.getElementById("gameId").value;
+    let select = document.getElementById("kcAmount");
+    let kc = select.value;
+    let money = select.options[select.selectedIndex].getAttribute("data-price");
+
+    if(id === "") {
+        document.getElementById("status").innerText = "Nhập ID đi đã";
+        return;
+    }
+
+    let note = "NAP " + kc + "KC FF ID:" + id;
+
+    let qr = `https://img.vietqr.io/image/VCB-1055425412-compact.png?amount=${money}&addInfo=${encodeURIComponent(note)}`;
+
+    document.getElementById("qrImg").src = qr;
+    document.getElementById("qrBox").style.display = "block";
+    document.getElementById("status").innerText = "Đang chờ thanh toán...";
+    document.getElementById("info").innerText = note + " | " + money + "đ";
+
+    fakeProcess(id, kc, money);
+}
+
+function fakeProcess(id, kc, money) {
+    let loading = document.getElementById("loading");
+    let status = document.getElementById("status");
+
+    loading.innerText = "Đang kiểm tra thanh toán...";
+
+    setTimeout(() => {
+        loading.innerText = "Đã nhận thanh toán...";
+    }, 120000);
+
+    setTimeout(() => {
+        loading.innerText = "Đang nạp KC vào tài khoản...";
+    }, 180000);
+
+    setTimeout(() => {
+        loading.innerText = "Nạp thành công!";
+        status.innerText = "Hoàn tất";
+
+        addHistory(id, kc, money);
+    }, 360000);
+}
+
+function addHistory(id, kc, money) {
+    let list = document.getElementById("list");
+    let li = document.createElement("li");
+
+    let name = "Player" + Math.floor(Math.random()*9999);
+
+    li.innerText = `ID ${id} (${name}) - ${kc}KC - ${money}đ - Thành công`;
+    list.appendChild(li);
+}
+
+setInterval(() => {
+    let num = Math.floor(Math.random() * 50) + 5;
+    document.getElementById("fakeUsers").innerText = `🔥 ${num} người vừa nạp thành công`;
+}, 3000);
+</script>
+
+</body>
+</html>
